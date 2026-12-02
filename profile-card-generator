@@ -1,0 +1,28 @@
+from flask import Flask, render_template, request
+
+app = Flask(__name__)
+
+DEFAULT_AVATAR = "https://via.placeholder.com/150?text=User"
+
+
+@app.route("/", methods=["GET", "POST"])
+def index():
+    profile_data = None
+
+    if request.method == "POST":
+        name = request.form.get("name", "").strip()
+        bio = request.form.get("bio", "").strip()
+        image_url = request.form.get("image_url", "").strip()
+
+        if name:
+            profile_data = {
+                "name": name,
+                "bio": bio if bio else "No bio provided.",
+                "image_url": image_url if image_url else DEFAULT_AVATAR,
+            }
+
+    return render_template("profile.html", profile_data=profile_data)
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
